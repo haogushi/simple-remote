@@ -1,0 +1,47 @@
+# 编译缓存、交叉编译工具和发行文件只在本机保留。
+target/
+dist/
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.pdb
+*.dylib
+*.so
+*.o
+*.obj
+*.app/
+*.msi
+*.dmg
+*.zip
+*.tar.gz
+*.7z
+*.sha256
+# 所有目录的运行配置和备份都可能含有密钥或本机密码，只提交示例配置。
+config.toml
+config.toml.*
+config.toml~
+# 私有部署清单和安装时使用的节点模板。
+ACCESS.txt
+client-config.toml
+node.toml
+**/data/
+*.log
+# 本机排查记录、会话计划与临时助手脚本不属于公开源码。
+/.planning/
+/task_plan.md
+/findings.md
+/progress.md
+# 本地环境变量与凭据不得提交。
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# 操作系统和编辑器本机状态。
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Windows 客户端默认要求管理员权限，同时明确每显示器 DPI 行为。 -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <!-- 权限声明由 Windows 在启动可执行文件前执行。 -->
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <!-- 使用操作系统标准 UAC 申请管理员权限。 -->
+    <security>
+      <!-- 显式指定当前客户端需要的执行级别。 -->
+      <requestedPrivileges>
+        <!-- 发行版启动会触发系统授权；不要求额外的 UIAccess 签名。 -->
+        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
+      <!-- 结束执行权限声明。 -->
+      </requestedPrivileges>
+    <!-- 结束安全配置。 -->
+    </security>
+  <!-- 结束可信执行配置。 -->
+  </trustInfo>
+  <!-- DPI 策略保持截图像素与输入坐标一致。 -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <!-- 设置标准 Windows 显示兼容能力。 -->
+    <windowsSettings>
+      <!-- Windows 10/11 优先使用每显示器第二版 DPI 感知。 -->
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+      <!-- 兼容使用旧 DPI 声明的系统组件。 -->
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+    <!-- 结束显示配置。 -->
+    </windowsSettings>
+  <!-- 结束应用配置。 -->
+  </application>
+<!-- 结束应用清单。 -->
+</assembly>

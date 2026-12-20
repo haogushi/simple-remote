@@ -1,0 +1,90 @@
+# 声明客户端状态的配置值或分组。
+[package]
+# 声明客户端状态的配置值或分组。
+name = "simple-remote-client"
+# 声明客户端状态的配置值或分组。
+version.workspace = true
+# 声明客户端状态的配置值或分组。
+edition.workspace = true
+# 声明客户端状态的配置值或分组。
+license.workspace = true
+
+# 声明客户端状态的配置值或分组。
+[dependencies]
+# 声明客户端状态的配置值或分组。
+simple-remote-core = { path = "../core" }
+# 声明客户端状态的配置值或分组。
+anyhow.workspace = true
+# 声明客户端状态的配置值或分组。
+tokio.workspace = true
+# 声明客户端状态的配置值或分组。
+serde.workspace = true
+# 声明客户端状态的配置值或分组。
+serde_json.workspace = true
+# 声明客户端状态的配置值或分组。
+toml.workspace = true
+# 声明客户端状态的配置值或分组。
+uuid.workspace = true
+# 声明客户端状态的配置值或分组。
+rand.workspace = true
+# 声明客户端状态的配置值或分组。
+sha2.workspace = true
+# 声明客户端状态的配置值或分组。
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "clipboard", "wgpu", "x11", "wayland"] }
+# 传输或校验有界 JPEG 图像载荷。
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# 声明客户端状态的配置值或分组。
+xcap = "0.9.8"
+# 声明客户端状态的配置值或分组。
+enigo = "0.6"
+# 取消令牌让连接、采集和重试及时退出。
+tokio-util = { version = "0.7", features = ["rt"] }
+# SIMD JPEG 安全封装替代慢速全帧编码。
+turbojpeg = { version = "1.5.1", default-features = false, features = ["cmake", "require-simd"] }
+# 系统单实例锁跨启动目录保持一致。
+single-instance = "0.3"
+# 安全 SIMD 缩放避免4K采集在缩小阶段消耗过多CPU。
+fast_image_resize = "6.1"
+# 系统剪贴板由维护中的跨平台安全库提供，包含文字、图片和文件列表。
+arboard = "=3.7.0"
+# 文件仅存入私有随机暂存目录，未完成或退出时自动清理。
+tempfile = "3"
+
+# 声明客户端状态的配置值或分组。
+[target.'cfg(target_os = "windows")'.dependencies]
+# 托盘图标通过维护中的原生系统封装创建。
+tray-icon = { version = "0.26", default-features = false }
+# 声明客户端状态的配置值或分组。
+keyring = { version = "3.6", features = ["windows-native"] }
+# 声明客户端状态的配置值或分组。
+win-screenshot = "=4.0.14"
+# 声明客户端状态的配置值或分组。
+winsafe = { version = "0.0.29", features = ["user", "kernel", "advapi", "shell", "ole"] }
+# 只通过受校验的 LogonUI 控件设置密码，不向全局焦点键盘盲输。
+uiautomation = { version = "=0.25.1", default-features = false, features = ["pattern", "input"] }
+# 系统服务生命周期由安全封装管理，项目不手写服务 FFI。
+windows-service = "=0.8.1"
+# 令牌、跨会话进程、受限管道和 ACL 均通过拥有句柄的安全接口访问。
+win-custody = "=0.1.3"
+
+# 声明客户端状态的配置值或分组。
+[target.'cfg(target_os = "macos")'.dependencies]
+# macOS 通过原生菜单栏托盘维持后台在线。
+tray-icon = { version = "0.26", default-features = false }
+# 声明客户端状态的配置值或分组。
+keyring = { version = "3.6", features = ["apple-native"] }
+
+# 声明客户端状态的配置值或分组。
+[target.'cfg(target_os = "linux")'.dependencies]
+# 声明客户端状态的配置值或分组。
+keyring = { version = "3.6", features = ["sync-secret-service", "crypto-rust"] }
+
+# 声明客户端状态的配置值或分组。
+[lints]
+# 声明客户端状态的配置值或分组。
+workspace = true
+
+# Windows 发行版图标由安全资源编译库嵌入可执行文件。
+[build-dependencies]
+# 构建工具仅在 Windows 平台分派函数中调用资源编译。
+embed-resource = "3"

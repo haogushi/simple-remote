@@ -1,0 +1,59 @@
+# 声明公共协议的配置值或分组。
+[workspace]
+# 声明公共协议的配置值或分组。
+members = ["core", "server", "client"]
+# 声明公共协议的配置值或分组。
+resolver = "2"
+
+# 声明公共协议的配置值或分组。
+[workspace.package]
+# 声明公共协议的配置值或分组。
+version = "0.1.0"
+# 声明公共协议的配置值或分组。
+edition = "2024"
+# 声明公共协议的配置值或分组。
+license = "MIT OR Apache-2.0"
+
+# 声明公共协议的配置值或分组。
+[workspace.dependencies]
+# 声明公共协议的配置值或分组。
+anyhow = "1"
+# 声明公共协议的配置值或分组。
+serde = { version = "1", features = ["derive"] }
+# 声明公共协议的配置值或分组。
+serde_json = "1"
+# 声明公共协议的配置值或分组。
+tokio = { version = "1", features = ["full"] }
+# 声明公共协议的配置值或分组。
+toml = "0.8"
+# 声明公共协议的配置值或分组。
+snow = "0.10"
+# 声明公共协议的配置值或分组。
+sha2 = "0.10"
+# 声明公共协议的配置值或分组。
+rand = "0.9"
+# 声明公共协议的配置值或分组。
+uuid = { version = "1", features = ["v4", "serde"] }
+# 声明公共协议的配置值或分组。
+postcard = { version = "1", features = ["use-std"] }
+
+# 声明公共协议的配置值或分组。
+[workspace.lints.rust]
+# 声明公共协议的配置值或分组。
+unsafe_code = "forbid"
+
+# 声明公共协议的配置值或分组。
+[workspace.lints.clippy]
+# 声明公共协议的配置值或分组。
+unwrap_used = "deny"
+# 声明公共协议的配置值或分组。
+expect_used = "deny"
+# 在短临界区内访问共享状态。
+await_holding_lock = "deny"
+
+# 声明公共协议的配置值或分组。
+[profile.release]
+# 声明公共协议的配置值或分组。
+lto = "thin"
+# 声明公共协议的配置值或分组。
+strip = true

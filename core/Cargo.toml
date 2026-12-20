@@ -1,0 +1,44 @@
+# 声明公共协议的配置值或分组。
+[package]
+# 声明公共协议的配置值或分组。
+name = "simple-remote-core"
+# 声明公共协议的配置值或分组。
+version.workspace = true
+# 声明公共协议的配置值或分组。
+edition.workspace = true
+# 声明公共协议的配置值或分组。
+license.workspace = true
+
+# 声明公共协议的配置值或分组。
+[dependencies]
+# 声明公共协议的配置值或分组。
+anyhow.workspace = true
+# 声明公共协议的配置值或分组。
+serde.workspace = true
+# 声明公共协议的配置值或分组。
+tokio.workspace = true
+# 声明公共协议的配置值或分组。
+toml.workspace = true
+# 声明公共协议的配置值或分组。
+snow.workspace = true
+# 声明公共协议的配置值或分组。
+sha2.workspace = true
+# 声明公共协议的配置值或分组。
+rand.workspace = true
+# 声明公共协议的配置值或分组。
+postcard.workspace = true
+# 声明公共协议的配置值或分组。
+uuid.workspace = true
+# 声明公共协议的配置值或分组。
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+# 声明公共协议的配置值或分组。
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+# 声明公共协议的配置值或分组。
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+# 声明公共协议的配置值或分组。
+if-addrs = "0.15"
+
+# 声明公共协议的配置值或分组。
+[lints]
+# 声明公共协议的配置值或分组。
+workspace = true

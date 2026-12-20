@@ -1,0 +1,46 @@
+# 独立的节点服务，不依赖桌面会话。
+[Unit]
+# 人类可读的服务说明。
+Description=Simple Remote single node
+# 网络就绪后再启动服务。
+After=network-online.target
+# 主动等待网络就绪目标。
+Wants=network-online.target
+
+# 程序直接以前台服务方式运行。
+[Service]
+# Rust 主进程就是 systemd 追踪的服务进程。
+Type=simple
+# 服务运行期间不需要 root 权限。
+User=simple-remote
+# 配置读取权限由专属服务组提供。
+Group=simple-remote
+# 所有相对数据仍属于当前应用。
+WorkingDirectory=/opt/simple-remote
+# 程序默认读取同目录 config/config.toml。
+ExecStart=/opt/simple-remote/simple-remote-server
+# 异常退出时自动恢复节点。
+Restart=on-failure
+# 短暂等待避免错误配置造成无限快速重启。
+RestartSec=3
+# 进程创建的新数据文件默认只对服务用户开放。
+UMask=0077
+# 禁止服务在运行期间获得额外系统权限。
+NoNewPrivileges=true
+# 使用独立临时目录。
+PrivateTmp=true
+# 默认将系统路径设为只读。
+ProtectSystem=strict
+# 服务不需要访问用户家目录。
+ProtectHome=true
+# 仅允许当前应用数据目录持久化写入。
+ReadWritePaths=/opt/simple-remote/data
+# 使用程序已实现的 Ctrl+C 信号处理进行退出。
+KillSignal=SIGINT
+# 限制停止等待，避免阻塞系统关机。
+TimeoutStopSec=15
+
+# 作为普通多用户系统服务启用。
+[Install]
+# 系统启动后自动提供远程节点能力。
+WantedBy=multi-user.target

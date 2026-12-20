@@ -1,0 +1,10 @@
+# 源码和文档统一UTF-8内容与LF换行，避免跨平台脚本出现CRLF问题。
+* text=auto eol=lf
+# 品牌与随包渲染器按二进制原样保存，不执行文本转换。
+*.png binary
+*.ico binary
+*.icns binary
+*.dll binary
+# 第三方许可保持来源字节和摘要，保留原始空白与换行。
+client/assets/software-renderer/LICENSE.txt -text -whitespace
+client/assets/software-renderer/chromium-credits.txt -text -whitespace
